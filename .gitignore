@@ -24,3 +24,5 @@ lessons.md
 /release-manifest.json
 /web/static/GTA6cliptool-*.zip
 /web/static/GTA6cliptool-*.sha256
+/public-dist/
+/.wrangler/

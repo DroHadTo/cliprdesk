@@ -15,6 +15,13 @@ LICENSE = f"{REPOSITORY}/blob/main/LICENSE"
 CREATOR = "https://x.com/DroMeta"
 WORKFLOW = f"{REPOSITORY}/blob/main/WORKFLOWS.md"
 PAGES = (("/", "Overview"), ("/gta6", "GTA 6"), ("/downloads", "Download"), ("/security", "Privacy and rights"))
+PUBLIC_HEADERS = {
+    "Content-Security-Policy": "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+}
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -22,12 +29,7 @@ app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 @app.middleware("http")
 async def headers(request: Request, call_next):
     result = await call_next(request)
-    result.headers.update({
-        "Content-Security-Policy": "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
-        "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
-        "Referrer-Policy": "no-referrer",
-        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-    })
+    result.headers.update(PUBLIC_HEADERS)
     return result
 
 
